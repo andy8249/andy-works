@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andy Works | HP制作・DX運用・AI導入支援（山形）</title>
+<meta name="description" content="山形県在住の個人事業主アンディが、地元の中小企業・工場向けにホームページ制作・DX運用・AI導入支援を提供。専門用語なし、現場目線でサポートします。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #1a1a18;
+  --ink2: #4a4a46;
+  --ink3: #8a8a84;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --accent: #2d6a4f;
+  --accent2: #40916c;
+  --accent-light: #d8f3dc;
+  --warm: #e76f51;
+  --radius: 10px;
+  --font-display: 'DM Serif Display', serif;
+  --font-body: 'Noto Sans JP', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.7;
+  font-size: 15px;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem;
+  height: 60px;
+  background: rgba(250,249,246,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--paper3);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--ink);
+}
+.nav-logo-mark {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-logo-mark svg { width: 18px; height: 18px; }
+.nav-logo-name { font-size: 16px; font-weight: 700; letter-spacing: 0.03em; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  text-decoration: none; font-size: 13px;
+  color: var(--ink2); transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-cta {
+  background: var(--accent); color: white;
+  padding: 8px 18px; border-radius: 99px;
+  font-size: 13px; font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--accent2); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: grid; place-items: center;
+  padding: 100px 2rem 4rem;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 40%, #d8f3dc55 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 70%, #e8e5de88 0%, transparent 60%),
+    var(--paper);
+  text-align: center;
+}
+.hero-label {
+  display: inline-block;
+  font-size: 12px; font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 4px 14px; border-radius: 99px;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.05em;
+  animation: fadeUp 0.6s ease both;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.6s ease 0.1s both;
+}
+.hero-title em { color: var(--accent); font-style: normal; }
+.hero-sub {
+  font-size: clamp(14px, 2vw, 17px);
+  color: var(--ink2);
+  max-width: 560px; margin: 0 auto 2.5rem;
+  animation: fadeUp 0.6s ease 0.2s both;
+}
+.hero-btns {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp 0.6s ease 0.3s both;
+}
+.btn-primary {
+  background: var(--accent); color: white;
+  padding: 13px 28px; border-radius: 99px;
+  font-size: 14px; font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+.btn-secondary {
+  background: white; color: var(--ink);
+  padding: 13px 28px; border-radius: 99px;
+  font-size: 14px; font-weight: 500;
+  text-decoration: none; border: 1.5px solid var(--paper3);
+  transition: border-color 0.2s, transform 0.15s;
+}
+.btn-secondary:hover { border-color: var(--ink3); transform: translateY(-1px); }
+.hero-services {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  margin-top: 3rem;
+  animation: fadeUp 0.6s ease 0.4s both;
+}
+.hero-service-pill {
+  background: white; border: 1px solid var(--paper3);
+  border-radius: var(--radius);
+  padding: 10px 18px; font-size: 13px; color: var(--ink2);
+  display: flex; align-items: center; gap: 8px;
+}
+.hero-service-pill span { font-size: 16px; }
+
+/* ── SECTION BASE ── */
+section { padding: 5rem 2rem; }
+.container { max-width: 960px; margin: 0 auto; }
+.section-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+  color: var(--accent); text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+.section-sub { color: var(--ink2); max-width: 520px; }
+
+/* ── SERVICES ── */
+#services { background: var(--paper2); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem; margin-top: 3rem;
+}
+.service-card {
+  background: white; border-radius: 14px;
+  padding: 2rem; border: 1px solid var(--paper3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.service-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.07); }
+.service-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--accent-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin-bottom: 1.25rem;
+}
+.service-name { font-size: 17px; font-weight: 700; margin-bottom: 0.5rem; }
+.service-desc { font-size: 13px; color: var(--ink2); line-height: 1.7; margin-bottom: 1rem; }
+.service-items { list-style: none; }
+.service-items li {
+  font-size: 12px; color: var(--ink2);
+  padding: 4px 0; border-top: 1px solid var(--paper2);
+  display: flex; align-items: center; gap: 6px;
+}
+.service-items li::before {
+  content: ""; width: 4px; height: 4px; border-radius: 50%;
+  background: var(--accent); flex-shrink: 0;
+}
+
+/* ── ABOUT ── */
+#about { background: var(--paper); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center; margin-top: 3rem;
+}
+.about-avatar {
+  background: var(--paper2); border-radius: 20px;
+  aspect-ratio: 1; max-width: 360px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 7rem;
+  color: var(--paper3);
+  border: 1px solid var(--paper3);
+}
+.about-name { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.about-role { font-size: 13px; color: var(--ink3); margin-bottom: 1.25rem; }
+.about-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.5rem; }
+.about-tag {
+  font-size: 11px; padding: 3px 10px; border-radius: 99px;
+  border: 1px solid var(--paper3); color: var(--ink2);
+  background: white;
+}
+.about-copy { font-size: 14px; color: var(--ink2); line-height: 1.9; margin-bottom: 1.5rem; }
+.strengths { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.strength {
+  background: var(--paper2); border-radius: var(--radius);
+  padding: 14px;
+}
+.strength-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.strength-desc { font-size: 11px; color: var(--ink2); line-height: 1.6; }
+
+/* ── WORKS ── */
+#works { background: var(--paper2); }
+.works-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem; margin-top: 3rem;
+}
+.work-card {
+  background: white; border-radius: 14px;
+  border: 1px solid var(--paper3); overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.work-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.07); }
+.work-thumb {
+  background: var(--paper2); height: 140px;
+  display: flex; align-items: center; justify-content: center;
+}
+.work-thumb svg { width: 56px; height: 56px; color: var(--paper3); }
+.work-body { padding: 1.25rem; }
+.work-cat {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+  color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+}
+.work-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.work-desc { font-size: 12px; color: var(--ink2); line-height: 1.7; }
+.work-badge {
+  display: inline-block; margin-top: 10px;
+  font-size: 10px; padding: 2px 8px; border-radius: 99px;
+  background: var(--accent-light); color: var(--accent);
+  font-weight: 500;
+}
+.work-wip {
+  background: white; border-radius: 14px;
+  border: 1.5px dashed var(--paper3);
+  display: flex; align-items: center; justify-content: center;
+  min-height: 240px; color: var(--ink3); font-size: 13px;
+  flex-direction: column; gap: 8px;
+}
+
+/* ── PRICING ── */
+#pricing { background: var(--paper); }
+.pricing-note {
+  font-size: 13px; color: var(--ink2);
+  background: var(--accent-light);
+  border-radius: var(--radius); padding: 12px 16px;
+  margin-bottom: 2rem; margin-top: 1rem;
+  border-left: 3px solid var(--accent);
+}
+.plans {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem; margin-bottom: 2rem;
+}
+.plan {
+  background: white; border-radius: 14px;
+  border: 1px solid var(--paper3); padding: 1.75rem;
+  position: relative;
+}
+.plan.featured { border: 2px solid var(--accent); }
+.plan-badge {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: var(--accent); color: white;
+  font-size: 11px; font-weight: 700; padding: 3px 14px; border-radius: 99px;
+}
+.plan-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.plan-desc { font-size: 12px; color: var(--ink3); margin-bottom: 1rem; }
+.plan-market { font-size: 12px; color: var(--ink3); text-decoration: line-through; }
+.plan-price { font-size: 26px; font-weight: 700; color: var(--ink); }
+.plan-price span { font-size: 14px; font-weight: 400; color: var(--ink3); }
+.plan-save {
+  display: inline-block; font-size: 11px;
+  background: #fff3cd; color: #856404;
+  padding: 2px 8px; border-radius: 99px;
+  margin: 6px 0 1rem; font-weight: 500;
+}
+.plan-items { list-style: none; }
+.plan-items li {
+  font-size: 12px; color: var(--ink2);
+  padding: 5px 0; border-top: 1px solid var(--paper2);
+  display: flex; align-items: flex-start; gap: 6px;
+}
+.plan-items li::before {
+  content: "✓"; color: var(--accent);
+  font-weight: 700; flex-shrink: 0; font-size: 11px; margin-top: 2px;
+}
+.options {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px; margin-bottom: 2rem;
+}
+.opt {
+  background: var(--paper2); border-radius: var(--radius);
+  padding: 12px 16px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.opt-name { font-size: 13px; font-weight: 500; }
+.opt-price { font-size: 12px; color: var(--ink2); }
+.ai-tools-wrap { margin-top: 1rem; }
+.ai-tools-label { font-size: 12px; color: var(--ink3); margin-bottom: 8px; }
+.ai-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.ai-tool {
+  font-size: 11px; padding: 3px 10px; border-radius: 99px;
+  border: 1px solid var(--paper3); color: var(--ink2); background: white;
+}
+
+/* ── FLOW ── */
+#flow { background: var(--paper2); }
+.flow-steps {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem; margin-top: 3rem; position: relative;
+}
+.flow-step {
+  background: white; border-radius: 14px;
+  padding: 1.5rem; border: 1px solid var(--paper3); text-align: center;
+}
+.flow-num {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--accent); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700;
+  margin: 0 auto 1rem;
+}
+.flow-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.flow-desc { font-size: 12px; color: var(--ink2); }
+
+/* ── FAQ ── */
+#faq { background: var(--paper); }
+.faq-list { margin-top: 2.5rem; }
+.faq-item {
+  border-top: 1px solid var(--paper3);
+  padding: 1.25rem 0;
+}
+.faq-item:last-child { border-bottom: 1px solid var(--paper3); }
+.faq-q { font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.faq-q::after { content: "+"; font-size: 20px; font-weight: 400; color: var(--accent); flex-shrink: 0; }
+.faq-item.open .faq-q::after { content: "−"; }
+.faq-a { font-size: 13px; color: var(--ink2); margin-top: 0.75rem; line-height: 1.8; display: none; }
+.faq-item.open .faq-a { display: block; }
+
+/* ── CONTACT ── */
+#contact { background: var(--accent); color: white; text-align: center; }
+#contact .section-label { color: rgba(255,255,255,0.7); }
+#contact .section-title { color: white; }
+#contact .section-sub { color: rgba(255,255,255,0.8); margin: 0 auto 2.5rem; }
+.contact-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-white {
+  background: white; color: var(--accent);
+  padding: 14px 32px; border-radius: 99px;
+  font-size: 15px; font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+.btn-white:hover { transform: translateY(-2px); }
+.btn-outline-white {
+  background: transparent; color: white;
+  padding: 14px 32px; border-radius: 99px;
+  font-size: 15px; font-weight: 500;
+  text-decoration: none; border: 2px solid rgba(255,255,255,0.5);
+  transition: border-color 0.2s;
+}
+.btn-outline-white:hover { border-color: white; }
+.contact-note { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 1.5rem; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink); color: rgba(255,255,255,0.5);
+  text-align: center; padding: 2rem;
+  font-size: 12px;
+}
+footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .nav-links { display: none; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-avatar { max-width: 200px; font-size: 4rem; }
+  .strengths { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 14L9 4L15 14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5.5 10.5h7" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="nav-logo-name">Andy Works</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">サービス</a></li>
+    <li><a href="#about">自己紹介</a></li>
+    <li><a href="#works">実績</a></li>
+    <li><a href="#pricing">料金</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">無料相談</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div>
+    <div class="hero-label">山形県の中小企業・工場向け</div>
+    <h1 class="hero-title">
+      ITのこと、<em>気軽に</em><br>相談できる人が<br>いますよ。
+    </h1>
+    <p class="hero-sub">専門用語なし・押しつけなし。現場を知る元営業マンが、ホームページ制作からDX・AI導入まで一緒に考えます。</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">無料相談はこちら</a>
+      <a href="#services" class="btn-secondary">サービスを見る</a>
+    </div>
+    <div class="hero-services">
+      <div class="hero-service-pill"><span>🖥️</span>HP・LP制作</div>
+      <div class="hero-service-pill"><span>⚙️</span>DX運用サポート</div>
+      <div class="hero-service-pill"><span>🤖</span>AI導入支援</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <p class="section-label reveal">Services</p>
+    <h2 class="section-title reveal">3つのサービス</h2>
+    <p class="section-sub reveal">山形の工場・中小企業が「本当に使える」サポートを提供します。</p>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🖥️</div>
+        <div class="service-name">HP・LP制作</div>
+        <div class="service-desc">集客・採用・信頼構築のためのウェブサイトを、AIツールを活用して低コスト・高品質でお届けします。</div>
+        <ul class="service-items">
+          <li>スマートフォン対応</li>
+          <li>お問い合わせフォーム設置</li>
+          <li>AI生成画像・素材使用可</li>
+          <li>公開まで一括サポート</li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">⚙️</div>
+        <div class="service-name">DX運用サポート</div>
+        <div class="service-desc">業務マニュアルの動画化・スライド資料の作成など、現場が「使える」デジタル化を小さな一歩から始めます。</div>
+        <ul class="service-items">
+          <li>業務マニュアル動画制作</li>
+          <li>プレゼン・提案資料作成</li>
+          <li>月次継続サポートも対応</li>
+          <li>現場目線で提案</li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🤖</div>
+        <div class="service-name">AI導入支援</div>
+        <div class="service-desc">「AIって何から始めればいいの？」そんな疑問にお答えします。業務に合ったAIツールを選定・導入まで支援。</div>
+        <ul class="service-items">
+          <li>AIツール選定・提案</li>
+          <li>業務自動化の相談</li>
+          <li>使い方レクチャー</li>
+          <li>継続的な運用サポート</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <p class="section-label reveal">About</p>
+    <div class="about-grid">
+      <div class="about-avatar reveal">A</div>
+      <div>
+        <div class="about-name reveal">アンディ（ケント）</div>
+        <div class="about-role reveal">Andy Works 代表 / 山形県在住</div>
+        <div class="about-tags reveal">
+          <span class="about-tag">元商社営業</span>
+          <span class="about-tag">食品工場×機械</span>
+          <span class="about-tag">AI活用</span>
+          <span class="about-tag">山形密着</span>
+        </div>
+        <p class="about-copy reveal">
+          「ITって難しそう…」と思っていませんか？<br>
+          私も、現場でそう感じてきた一人です。<br><br>
+          山形の食品工場・製造業向けに機械やツールの営業をしながら、「現場の人が本当に使えるデジタル化」を追いかけてきました。<br><br>
+          専門用語なし。押しつけなし。<br>一緒に考えながら、小さな一歩から始めます。
+        </p>
+        <div class="strengths reveal">
+          <div class="strength">
+            <div class="strength-title">🏭 現場を知っている</div>
+            <div class="strength-desc">工場・製造業の業務フローを肌感覚でわかります</div>
+          </div>
+          <div class="strength">
+            <div class="strength-title">🗾 山形に根ざす</div>
+            <div class="strength-desc">地元企業の事情・距離感でサポートできます</div>
+          </div>
+          <div class="strength">
+            <div class="strength-title">🤝 営業出身の目線</div>
+            <div class="strength-desc">「使われるDX」を意識した提案をします</div>
+          </div>
+          <div class="strength">
+            <div class="strength-title">🤖 最新AIを活用</div>
+            <div class="strength-desc">6つのAIツールを駆使し高品質を低コストで</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works">
+  <div class="container">
+    <p class="section-label reveal">Works</p>
+    <h2 class="section-title reveal">制作事例</h2>
+    <p class="section-sub reveal">実際にお手伝いした事例をご紹介します。</p>
+    <div class="works-grid">
+      <div class="work-card reveal">
+        <div class="work-thumb">
+          <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="12" width="40" height="30" rx="3" stroke="currentColor" stroke-width="2"/>
+            <rect x="14" y="18" width="28" height="5" rx="1.5" fill="currentColor"/>
+            <rect x="14" y="27" width="18" height="2.5" rx="1" fill="currentColor"/>
+            <rect x="14" y="32" width="12" height="2.5" rx="1" fill="currentColor"/>
+            <rect x="22" y="42" width="12" height="3" rx="1" fill="currentColor"/>
+            <rect x="18" y="45" width="20" height="2" rx="1" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="work-body">
+          <div class="work-cat">スライド資料制作</div>
+          <div class="work-title">ユーザー向け提案スライド</div>
+          <div class="work-desc">AIを活用したスライド資料を制作。担当者が自分で伝えやすい構成・デザインに仕上げました。</div>
+          <span class="work-badge">納品済み</span>
+        </div>
+      </div>
+      <div class="work-wip reveal">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+        </svg>
+        <span>事例を追加予定</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <p class="section-label reveal">Pricing</p>
+    <h2 class="section-title reveal">料金・プラン</h2>
+    <div class="pricing-note reveal">AIツールを活用することで、制作会社相場の約2割引きでご提供。初回相談（30分）は無料です。</div>
+    <div class="plans">
+      <div class="plan reveal">
+        <div class="plan-name">LP プラン</div>
+        <div class="plan-desc">広告・キャンペーン用の1ページ完結サイト</div>
+        <div class="plan-market">相場 〜50,000円</div>
+        <div class="plan-price">40,000<span>円〜</span></div>
+        <span class="plan-save">約2割引き</span>
+        <ul class="plan-items">
+          <li>LP 1ページ制作</li>
+          <li>スマートフォン対応</li>
+          <li>お問い合わせフォーム</li>
+          <li>公開サポート込み</li>
+        </ul>
+      </div>
+      <div class="plan featured reveal">
+        <div class="plan-badge">人気</div>
+        <div class="plan-name">コーポレートサイト</div>
+        <div class="plan-desc">中小企業・個人事業主向け本格HP</div>
+        <div class="plan-market">相場 〜250,000円</div>
+        <div class="plan-price">200,000<span>円〜</span></div>
+        <span class="plan-save">約2割引き</span>
+        <ul class="plan-items">
+          <li>5ページ構成（トップ・サービス・会社概要・実績・お問い合わせ）</li>
+          <li>スマートフォン対応</li>
+          <li>AI生成素材使用可</li>
+          <li>公開サポート込み</li>
+        </ul>
+      </div>
+      <div class="plan reveal">
+        <div class="plan-name">DX 運用サポート</div>
+        <div class="plan-desc">業務マニュアル・スライド資料など</div>
+        <div class="plan-market">相場 〜50,000円</div>
+        <div class="plan-price">40,000<span>円〜</span></div>
+        <span class="plan-save">約2割引き</span>
+        <ul class="plan-items">
+          <li>スライド・提案資料制作</li>
+          <li>業務マニュアル動画</li>
+          <li>AI導入相談・提案</li>
+          <li>月次サポートも対応可</li>
+        </ul>
+      </div>
+    </div>
+    <div class="options reveal">
+      <div class="opt"><span class="opt-name">追加ページ（1ページ）</span><span class="opt-price">+10,000円〜</span></div>
+      <div class="opt"><span class="opt-name">月次保守・更新サポート</span><span class="opt-price">8,000円〜/月</span></div>
+      <div class="opt"><span class="opt-name">AI画像・BGM生成</span><span class="opt-price">+5,000円〜</span></div>
+      <div class="opt"><span class="opt-name">プレゼン資料（単体）</span><span class="opt-price">20,000円〜</span></div>
+    </div>
+    <div class="ai-tools-wrap reveal">
+      <div class="ai-tools-label">使用AIツール</div>
+      <div class="ai-tools">
+        <span class="ai-tool">Gemini</span>
+        <span class="ai-tool">NotebookLM</span>
+        <span class="ai-tool">Genspark</span>
+        <span class="ai-tool">Suno AI</span>
+        <span class="ai-tool">Midjourney</span>
+        <span class="ai-tool">Claude Code</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section id="flow">
+  <div class="container">
+    <p class="section-label reveal">Flow</p>
+    <h2 class="section-title reveal">依頼の流れ</h2>
+    <p class="section-sub reveal">初回相談から納品まで、わかりやすくサポートします。</p>
+    <div class="flow-steps">
+      <div class="flow-step reveal">
+        <div class="flow-num">1</div>
+        <div class="flow-title">無料相談</div>
+        <div class="flow-desc">オンライン or 電話でお気軽にご相談。30分無料。</div>
+      </div>
+      <div class="flow-step reveal">
+        <div class="flow-num">2</div>
+        <div class="flow-title">ヒアリング・提案</div>
+        <div class="flow-desc">ご要望をお伺いし、内容・費用・スケジュールをご提案。</div>
+      </div>
+      <div class="flow-step reveal">
+        <div class="flow-num">3</div>
+        <div class="flow-title">制作・確認</div>
+        <div class="flow-desc">制作しながらこまめに確認。修正も柔軟に対応。</div>
+      </div>
+      <div class="flow-step reveal">
+        <div class="flow-num">4</div>
+        <div class="flow-title">納品・公開</div>
+        <div class="flow-desc">公開まで一緒にサポート。公開後もご相談受付中。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container" style="max-width:680px">
+    <p class="section-label reveal">FAQ</p>
+    <h2 class="section-title reveal">よくある質問</h2>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-q">IT知識がなくても大丈夫ですか？</div>
+        <div class="faq-a">もちろんです。専門用語を使わず、わかりやすく説明します。「パソコンは苦手」という方もお気軽にどうぞ。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">山形県外でも依頼できますか？</div>
+        <div class="faq-a">はい、全国対応しています。オンラインでのやり取りが中心ですが、山形県内であれば対面でのご相談も可能です。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">納期はどのくらいかかりますか？</div>
+        <div class="faq-a">内容によりますが、LPで1〜2週間、コーポレートサイトで2〜4週間が目安です。お急ぎの場合はご相談ください。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">制作後のサポートはありますか？</div>
+        <div class="faq-a">月次保守・更新サポートプランをご用意しています（8,000円〜/月）。公開後の修正や更新もお気軽にご相談ください。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">まず相談だけでも大丈夫ですか？</div>
+        <div class="faq-a">大歓迎です。初回オンライン相談（30分）は完全無料です。「こんなことできる？」という疑問からでもどうぞ。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">まずは気軽に<br>相談してみてください。</h2>
+    <p class="section-sub">初回相談（30分）は無料です。「こんなこと頼めるの？」という段階でも大歓迎。</p>
+    <div class="contact-btns">
+      <a href="mailto:info@andy-works.jp" class="btn-white">メールで相談する</a>
+      <a href="#" class="btn-outline-white">LINEで相談する</a>
+    </div>
+    <p class="contact-note">※ 返信は通常1〜2営業日以内にお送りします</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Andy Works / andy-works.jp　|　<a href="#">プライバシーポリシー</a></p>
+</footer>
+
+<script>
+// スクロールアニメーション
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// FAQ アコーディオン
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
